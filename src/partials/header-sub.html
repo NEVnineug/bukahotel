@@ -1,0 +1,65 @@
+<header class="header" data-header>
+  <div class="container header__inner">
+    <a class="header__logo" href="index.html" aria-label="BUKA Apart-Hotel & SPA — на головну">
+      <img src="assets/img/logo-buka-horizontal.svg" width="215" height="55" alt="BUKA Apart-Hotel & SPA">
+    </a>
+    <nav class="nav" aria-label="Основна навігація">
+      <ul class="nav__list list-reset">
+        <li><a class="nav__link{{NAV_APART}}" href="index.html#apartments">Апартаменти</a></li>
+        <li><a class="nav__link" href="index.html#wellness">SPA і басейн</a></li>
+        <li><a class="nav__link" href="index.html#restaurant">Ресторан</a></li>
+        <li><a class="nav__link" href="index.html#location">Локація</a></li>
+        <li><a class="nav__link" href="index.html#faq">Питання</a></li>
+        <li><a class="nav__link nav__link--accent" href="invest.html">Інвесторам</a></li>
+      </ul>
+    </nav>
+    <div class="header__actions">
+      <div class="phone-menu" data-dropdown>
+        <button class="phone-menu__toggle" type="button" aria-expanded="false" aria-controls="phone-panel">
+          <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+          +38 067 200 99 33
+          <svg class="icon chev" aria-hidden="true"><use href="#i-chev"/></svg>
+        </button>
+        <div class="phone-menu__panel" id="phone-panel">
+          <a class="phone-menu__item" href="tel:+380672009933"><span>Відділ бронювання</span><strong>+38 067 200 99 33</strong></a>
+          <a class="phone-menu__item" href="tel:+380678285500"><span>Рецепція, цілодобово</span><strong>+38 067 828 55 00</strong></a>
+          <a class="phone-menu__item" href="mailto:support@bukahotel.com.ua"><span>E-mail</span><strong>support@bukahotel.com.ua</strong></a>
+        </div>
+      </div>
+      <div class="lang" aria-label="Мова сайту">
+        <a href="#top" aria-current="true" lang="uk">UA</a>
+        <a href="en.html" hreflang="en" lang="en">EN</a>
+      </div>
+      <a class="icon-btn header__call" href="tel:+380672009933" aria-label="Зателефонувати у відділ бронювання"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></a>
+      <a class="btn btn--sm header__cta" href="booking.html">Забронювати</a>
+      <button class="icon-btn burger" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mmenu" data-menu-open><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu" role="dialog" aria-modal="true" aria-label="Меню" data-menu>
+  <div class="mmenu__top">
+    <img src="assets/img/logo-buka-horizontal.svg" width="215" height="55" alt="BUKA Apart-Hotel & SPA">
+    <button class="icon-btn" type="button" aria-label="Закрити меню" data-menu-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <ul class="mmenu__list list-reset">
+    <li><a href="index.html#apartments">Апартаменти <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+    <li><a href="index.html#wellness">SPA і басейн <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+    <li><a href="index.html#restaurant">Ресторан GIRAFA <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+    <li><a href="index.html#location">Локація <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+    <li><a href="index.html#faq">Питання <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+    <li><a href="invest.html" style="color:var(--gold)">Інвесторам <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+  </ul>
+  <div class="mmenu__contacts">
+    <div class="mmenu__phone"><span>Відділ бронювання</span><a href="tel:+380672009933">+38 067 200 99 33</a></div>
+    <div class="mmenu__phone"><span>Рецепція</span><a href="tel:+380678285500">+38 067 828 55 00</a></div>
+    <a class="btn btn--lg btn--block" href="booking.html">Забронювати номер <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <div class="mmenu__row">
+      <div class="socials">
+        <a href="https://www.instagram.com/buka_hotel_spa/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon"><use href="#i-instagram"/></svg></a>
+        <a href="https://www.facebook.com/mountain.residence.apartments" target="_blank" rel="noopener" aria-label="Facebook"><svg class="icon"><use href="#i-facebook"/></svg></a>
+      </div>
+      <div class="lang" style="display:flex"><a href="#top" aria-current="true">UA</a><a href="en.html" hreflang="en">EN</a></div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+<!-- lead dialog (room questions) -->
+<dialog class="dialog" id="lead-dialog" aria-labelledby="ld-title">
+  <div class="form-card" data-form-card>
+    <button class="dialog__close" type="button" aria-label="Закрити" data-close-dialog><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <h2 class="form-card__title" id="ld-title">Запитання менеджеру</h2>
+    <p class="form-card__sub" data-topic-label>Розкажемо про апартаменти, наявність на ваші дати та актуальні пропозиції.</p>
+    <form class="form" novalidate data-lead-form data-recipient="support@bukahotel.com.ua" data-form-name="BUKA: запит щодо апартаментів">
+      <div class="field"><label for="ld-name">Ім'я <span class="req">*</span></label><input id="ld-name" name="name" autocomplete="name" required><span class="field__error">Вкажіть ім'я</span></div>
+      <div class="field"><label for="ld-phone">Телефон <span class="req">*</span></label><input id="ld-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+38 0__ ___ __ __" data-phone><span class="field__error">Перевірте номер</span></div>
+      <div class="field"><label for="ld-dates">Бажані дати</label><input id="ld-dates" name="dates" placeholder="Напр., 14–17 березня"></div>
+      <input type="hidden" name="topic" value="" data-topic-input>
+      <label class="consent"><input type="checkbox" name="consent" required checked><span>Погоджуюся з обробкою персональних даних та <a href="rules.html" target="_blank">правилами бронювання</a></span></label>
+      <button class="btn btn--lg btn--block" type="submit">Надіслати запит <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <p class="form__alt">Швидше телефоном: <a href="tel:+380672009933">+38 067 200 99 33</a></p>
+    </form>
+    <div class="form-success" role="status" aria-live="polite">
+      <div class="form-success__icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></div>
+      <h3>Запит надіслано</h3>
+      <p>Менеджер зв'яжеться з вами найближчим часом.</p>
+    </div>
+  </div>
+</dialog>

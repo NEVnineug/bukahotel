@@ -1,0 +1,35 @@
+<!-- reservation request dialog -->
+<dialog class="dialog" id="reserve-dialog" aria-labelledby="rv-title">
+  <div class="form-card" data-form-card>
+    <button class="dialog__close" type="button" aria-label="Закрити" data-close-dialog><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <h2 class="form-card__title" id="rv-title">Заявка на бронювання</h2>
+    <div class="rsum">
+      <img src="assets/img/room-standard-p1-720.webp" width="720" height="407" alt="" data-rsum-img>
+      <div><strong data-rsum-room>Апартаменти</strong><span data-rsum-meta></span></div>
+    </div>
+    <form class="form" novalidate data-lead-form data-reserve-form data-recipient="support@bukahotel.com.ua" data-form-name="BUKA: заявка на бронювання">
+      <input type="hidden" name="room" data-rsum-room-input>
+      <div class="rv-dates">
+        <div class="field"><label for="rv-from">Заїзд <span class="req">*</span></label><input id="rv-from" type="date" name="from" required data-date-from><span class="field__error">Оберіть дату</span></div>
+        <div class="field"><label for="rv-to">Виїзд <span class="req">*</span></label><input id="rv-to" type="date" name="to" required data-date-to><span class="field__error">Оберіть дату</span></div>
+        <div class="field"><label for="rv-ad">Дорослі</label><select id="rv-ad" name="adults"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></div>
+        <div class="field"><label for="rv-ch">Діти до 6 р.</label><select id="rv-ch" name="children"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option></select></div>
+      </div>
+      <p class="rv-nights" data-rv-nights></p>
+      <div class="form__row form__row--2">
+        <div class="field"><label for="rv-name">Ім'я та прізвище <span class="req">*</span></label><input id="rv-name" name="name" autocomplete="name" required><span class="field__error">Вкажіть ім'я</span></div>
+        <div class="field"><label for="rv-phone">Телефон <span class="req">*</span></label><input id="rv-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+38 0__ ___ __ __" data-phone><span class="field__error">Перевірте номер</span></div>
+      </div>
+      <div class="field"><label for="rv-email">E-mail <span class="muted">(для підтвердження)</span></label><input id="rv-email" name="email" type="email" autocomplete="email" placeholder="name@example.com"><span class="field__error">Перевірте адресу e-mail</span></div>
+      <div class="field"><label for="rv-comment">Побажання</label><textarea id="rv-comment" name="comment" rows="2" placeholder="Напр., пізній заїзд, дитяче ліжечко, собака"></textarea></div>
+      <label class="consent"><input type="checkbox" name="consent" required checked><span>Погоджуюся з обробкою персональних даних та <a href="rules.html" target="_blank">правилами бронювання</a></span></label>
+      <button class="btn btn--lg btn--block" type="submit">Надіслати заявку <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <p class="form__alt">Менеджер перевірить наявність, підтвердить точну вартість з урахуванням актуальних пропозицій і надішле реквізити для передоплати. Швидше — телефоном: <a href="tel:+380672009933">+38 067 200 99 33</a></p>
+    </form>
+    <div class="form-success" role="status" aria-live="polite">
+      <div class="form-success__icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></div>
+      <h3>Заявку прийнято</h3>
+      <p>Менеджер відділу бронювання зв'яжеться з вами, щоб підтвердити наявність і вартість.</p>
+    </div>
+  </div>
+</dialog>

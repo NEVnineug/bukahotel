@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="uk" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <title>Бронювання апартаментів — BUKA Apart-Hotel &amp; SPA, Буковель</title>
+  <meta name="description" content="Оберіть дати та кількість гостей — покажемо, які апартаменти BUKA підходять. Бронювання напряму в готелі, підтвердження від менеджера, безкоштовне скасування більш ніж за 30 днів.">
+  <link rel="canonical" href="https://promo.bukahotel.com.ua/booking.html">
+  <meta name="theme-color" content="#00291b">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:site_name" content="BUKA Apart-Hotel &amp; SPA">
+  <meta property="og:title" content="Бронювання апартаментів BUKA у Буковелі">
+  <meta property="og:description" content="5 типів апартаментів з міні-кухнею, ski-in/ski-out на трасу №7. Бронювання напряму в готелі.">
+  <meta property="og:image" content="https://promo.bukahotel.com.ua/assets/img/og-hotel.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+  <link rel="mask-icon" href="assets/favicon/safari-pinned-tab.svg" color="#e73c26">
+  <link rel="preload" href="assets/fonts/OpenSans-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body id="top" class="page-sub">
+{{> sprite}}
+<a class="skip-link" href="#main">Перейти до змісту</a>
+{{> header-sub}}
+
+<main id="main">
+  <section class="phero phero--booking" aria-labelledby="bk-title">
+    <div class="container">
+      <nav class="crumbs" aria-label="Навігаційний ланцюжок">
+        <ol class="list-reset">
+          <li><a href="index.html">Головна</a></li>
+          <li aria-current="page">Бронювання</li>
+        </ol>
+      </nav>
+      <h1 class="display phero__title" id="bk-title">Бронювання <em>апартаментів</em></h1>
+      <p class="phero__lead">Оберіть дати й кількість гостей — покажемо, які апартаменти підходять. Заявку підтвердить менеджер відділу бронювання.</p>
+      <form class="booking" id="booking" action="booking.html" method="get" data-booking-form data-prefill data-live aria-label="Дати та гості">
+        <div class="booking__field">
+          <label for="b-from">Заїзд</label>
+          <input id="b-from" type="date" name="from" required data-date-from>
+        </div>
+        <div class="booking__field">
+          <label for="b-to">Виїзд</label>
+          <input id="b-to" type="date" name="to" required data-date-to>
+        </div>
+        <div class="booking__field">
+          <span class="booking__label" id="b-guests-l">Гості</span>
+          <div class="booking__guests">
+            <select name="adults" aria-label="Дорослі та діти від 6 років" aria-describedby="b-guests-l">
+              <option value="1">1 дорослий</option><option value="2" selected>2 дорослих</option><option value="3">3 дорослих</option><option value="4">4 дорослих</option>
+            </select>
+            <select name="children" aria-label="Діти до 6 років" aria-describedby="b-guests-l">
+              <option value="0" selected>без дітей</option><option value="1">1 дитина</option><option value="2">2 дітей</option>
+            </select>
+          </div>
+        </div>
+        <div class="booking__submit">
+          <button class="btn" type="submit">Показати апартаменти <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="results" aria-labelledby="res-title">
+    <div class="container bk">
+      <div class="bk__main">
+        <div class="bk__head">
+          <h2 class="h3" id="res-title">Апартаменти на ваші дати</h2>
+          <p class="bk__summary" data-summary aria-live="polite"></p>
+        </div>
+        <ul class="bk__list list-reset" data-room-list>
+{{ROOM_LIST}}
+        </ul>
+        <p class="price-disclaimer"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>Ціни вказано «від» за ніч — остаточна вартість залежить від дат і кількості гостей та можливих акцій. Менеджер назве точну суму під час підтвердження. Діти до 6 років проживають без додаткового ліжка.</p>
+      </div>
+
+      <aside class="bk__aside" aria-label="Як проходить бронювання">
+        <div class="howto">
+          <h2 class="h3">Як проходить бронювання</h2>
+          <ol class="howto__steps list-reset">
+            <li><strong>Оберіть апартаменти</strong><span>Вкажіть дати, гостей і натисніть «Забронювати».</span></li>
+            <li><strong>Менеджер підтвердить</strong><span>Перевіримо наявність і назвемо точну вартість на ваші дати.</span></li>
+            <li><strong>Передоплата</strong><span>Після оплати бронювання гарантоване — номер чекатиме на вас з 15:00.</span></li>
+          </ol>
+          <ul class="howto__terms list-reset">
+            <li><span>Заїзд</span><strong>з 15:00</strong></li>
+            <li><span>Виїзд</span><strong>до 12:00</strong></li>
+            <li><span>Скасування</span><strong>безкоштовно більш ніж за 30 днів</strong></li>
+            <li><span>Оплата</span><strong>Visa, Mastercard, ПРОСТІР</strong></li>
+          </ul>
+          <a class="link-arrow" href="rules.html">Правила бронювання <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="howto howto--dark">
+          <p class="eyebrow">Потрібна допомога?</p>
+          <a class="howto__phone" href="tel:+380672009933">+38 067 200 99 33</a>
+          <p class="small">Відділ бронювання. Рецепція цілодобово: <a href="tel:+380678285500">+38 067 828 55 00</a></p>
+          <button class="btn btn--light btn--block" type="button" data-open-dialog="lead-dialog" data-topic="Допомога з вибором апартаментів">Передзвоніть мені</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+{{> footer}}
+
+<div class="mbar" data-mbar>
+  <a class="mbar__call" href="tel:+380672009933" aria-label="Зателефонувати у відділ бронювання"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></a>
+  <a class="btn" href="#booking">Змінити дати</a>
+</div>
+
+{{> reserve-dialog}}
+{{> lead-dialog}}
+<script>window.BUKA_ROOMS = {{ROOMS_JSON}};</script>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="uk" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <title>{{A_NAME}} — {{A_AREA}} м², від {{A_PRICE}} грн | BUKA Apart-Hotel &amp; SPA, Буковель</title>
+  <meta name="description" content="{{A_NAME}} в апарт-готелі BUKA у центрі Буковелю: {{A_AREA}} м², {{A_GUESTS}}, міні-кухня, ski-in/ski-out на трасу №7. Від {{A_PRICE}} грн за ніч. Залиште заявку або телефонуйте +38 067 200 99 33.">
+  <link rel="canonical" href="https://promo.bukahotel.com.ua/apartment-{{A_SLUG}}.html">
+  <meta name="theme-color" content="#00291b">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:site_name" content="BUKA Apart-Hotel &amp; SPA">
+  <meta property="og:title" content="{{A_NAME}} — BUKA Apart-Hotel &amp; SPA">
+  <meta property="og:description" content="{{A_SUMMARY}}">
+  <meta property="og:image" content="https://promo.bukahotel.com.ua/assets/img/room-{{A_SLUG}}-p1-1280.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+  <link rel="mask-icon" href="assets/favicon/safari-pinned-tab.svg" color="#e73c26">
+  <link rel="preload" href="assets/fonts/OpenSans-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/img/room-{{A_SLUG}}-p1-1280.webp" imagesrcset="assets/img/room-{{A_SLUG}}-p1-720.webp 720w, assets/img/room-{{A_SLUG}}-p1-1280.webp 1280w" imagesizes="(min-width:1024px) 60vw, 100vw" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HotelRoom",
+    "name": "{{A_NAME}}",
+    "description": "{{A_SUMMARY}}",
+    "image": "https://promo.bukahotel.com.ua/assets/img/room-{{A_SLUG}}-p1-1280.webp",
+    "floorSize": {"@type": "QuantitativeValue", "value": {{A_AREA}}, "unitCode": "MTK"},
+    "occupancy": {"@type": "QuantitativeValue", "maxValue": {{A_MAX}}},
+    "containedInPlace": {"@type": "Hotel", "name": "BUKA Apart-Hotel & SPA", "url": "https://promo.bukahotel.com.ua/"}
+  }
+  </script>
+</head>
+<body id="top" class="page-sub">
+{{> sprite}}
+<a class="skip-link" href="#main">Перейти до змісту</a>
+{{> header-sub}}
+
+<main id="main">
+  <section class="phero" aria-labelledby="apt-title">
+    <div class="container">
+      <nav class="crumbs" aria-label="Навігаційний ланцюжок">
+        <ol class="list-reset">
+          <li><a href="index.html">Головна</a></li>
+          <li><a href="index.html#apartments">Апартаменти</a></li>
+          <li aria-current="page">{{A_SHORT}}</li>
+        </ol>
+      </nav>
+      <div class="phero__row">
+        <div>
+          <h1 class="display phero__title" id="apt-title">{{A_NAME}}</h1>
+          <ul class="phero__specs list-reset">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-area"/></svg>{{A_AREA}} м²</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>{{A_GUESTS}}</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg>{{A_BEDS}}</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-ski"/></svg>Ski-in / ski-out</li>
+          </ul>
+        </div>
+        <p class="phero__price"><small>від</small><strong>{{A_PRICE}}</strong><span>грн / ніч</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container apt">
+      <div class="apt__main">
+        <div class="pgallery" data-gallery>
+          <div class="gallery__main pgallery__main">
+            <img src="assets/img/room-{{A_SLUG}}-p1-1280.webp" srcset="assets/img/room-{{A_SLUG}}-p1-720.webp 720w, assets/img/room-{{A_SLUG}}-p1-1280.webp 1280w" sizes="(min-width:1024px) 60vw, 100vw" width="1280" height="724" alt="{{A_NAME}}: {{A_ALT1}}" fetchpriority="high" data-gallery-main>
+            <span class="gallery__count" data-gallery-count>1 / {{A_COUNT}}</span>
+            <div class="gallery__nav"><button type="button" aria-label="Попереднє фото" data-gallery-prev><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button><button type="button" aria-label="Наступне фото" data-gallery-next><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button></div>
+          </div>
+          <div class="gallery__thumbs pgallery__thumbs">
+{{A_THUMBS}}
+          </div>
+        </div>
+
+        <div class="apt__block">
+          <p class="lead">{{A_INTRO}}</p>
+        </div>
+
+        <div class="apt__features">
+{{A_SECTIONS}}
+        </div>
+{{A_TOUR}}
+{{A_NOTE}}
+        <div class="apt__block">
+          <h2 class="h3">Зручності в номері</h2>
+          <ul class="amenities__grid list-reset apt__amen">
+{{A_AMENITIES}}
+          </ul>
+        </div>
+
+        <div class="apt__block">
+          <h2 class="h3">Умови проживання</h2>
+          <ul class="terms list-reset">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg><div><strong>Заїзд з 15:00</strong><span>Виїзд до 12:00</span></div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><div><strong>Цілодобова реєстрація</strong><span>Заселимо, навіть якщо ви приїдете вночі</span></div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-parking"/></svg><div><strong>Безкоштовний паркінг</strong><span>Приватна автостоянка, резервувати місце не потрібно</span></div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-paw"/></svg><div><strong>Собаки невеликих порід</strong><span>Доплата — 1 000 грн / доба</span></div></li>
+          </ul>
+          <p class="small muted apt__fine">Зображено типові фото — конфігурація конкретного номера може відрізнятися. Номери комплектуються на кількість гостей, вказану під час бронювання. <a href="rules.html">Правила бронювання</a></p>
+        </div>
+      </div>
+
+      <aside class="apt__aside" id="book" aria-label="Бронювання">
+        <div class="bookcard">
+          <p class="bookcard__price"><small>від</small> <strong>{{A_PRICE}} грн</strong> <span>/ ніч</span></p>
+          <form class="bookcard__form" novalidate data-booking-form data-reserve-room="{{A_SLUG}}">
+            <div class="bookcard__grid">
+              <div class="booking__field"><label for="bc-from">Заїзд</label><input id="bc-from" type="date" name="from" required data-date-from></div>
+              <div class="booking__field"><label for="bc-to">Виїзд</label><input id="bc-to" type="date" name="to" required data-date-to></div>
+              <div class="booking__field"><label for="bc-ad">Дорослі</label><select id="bc-ad" name="adults">{{A_ADULT_OPTS}}</select></div>
+              <div class="booking__field"><label for="bc-ch">Діти до 6 р.</label><select id="bc-ch" name="children"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option></select></div>
+            </div>
+            <p class="bookcard__nights" data-nights></p>
+            <button class="btn btn--lg btn--block" type="submit">Забронювати <svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </form>
+          <ul class="bookcard__perks list-reset">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Бронювання напряму в готелі</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Менеджер підтвердить наявність і точну ціну</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Безкоштовне скасування більш ніж за 30 днів</li>
+          </ul>
+          <div class="bookcard__alt">
+            <a class="bookcard__phone" href="tel:+380672009933"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span><small>Відділ бронювання</small>+38 067 200 99 33</span></a>
+            <button class="link-arrow" type="button" data-open-dialog="lead-dialog" data-topic="{{A_NAME}}">Поставити запитання</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--mist" aria-labelledby="others-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">Номерний фонд</p>
+          <h2 class="h2" id="others-title" style="margin-top:20px">Інші апартаменти <em>BUKA</em></h2>
+        </div>
+        <p><a class="link-arrow" href="booking.html">Порівняти всі на ваші дати <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      </div>
+      <ul class="acards list-reset">
+{{A_OTHERS}}
+      </ul>
+    </div>
+  </section>
+</main>
+
+{{> footer}}
+
+<div class="mbar" data-mbar>
+  <a class="mbar__call" href="tel:+380672009933" aria-label="Зателефонувати у відділ бронювання"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></a>
+  <button class="btn" type="button" data-reserve="{{A_SLUG}}">Забронювати · від {{A_PRICE}} грн</button>
+</div>
+
+{{> reserve-dialog}}
+{{> lead-dialog}}
+<script>window.BUKA_ROOMS = {{A_ROOMS_JSON}};</script>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

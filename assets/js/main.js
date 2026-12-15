@@ -10,6 +10,7 @@
   var CONFIG = window.BUKA_CONFIG || { leadEndpoint: '' };
 
   var doc = document.documentElement;
+  var EN = doc.lang === 'en';
   doc.classList.remove('no-js');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, c) { return (c || document).querySelector(s); };
@@ -21,7 +22,7 @@
   /* ---------- header ---------- */
   var header = $('[data-header]');
   var mbar = $('[data-mbar]');
-  var heroEl = $('.hero, .ihero');
+  var heroEl = $('.hero, .ihero, .phero');
   function onScroll() {
     var y = window.scrollY || window.pageYOffset;
     if (header) header.classList.toggle('is-solid', y > 24);
@@ -86,32 +87,145 @@
     window.addEventListener('resize', function () { if (window.innerWidth >= 1180 && menu.classList.contains('is-open')) setMenu(false); });
   }
 
-  /* ---------- booking (dates → bukahotel.com.ua/booking) ---------- */
+  /* ---------- booking: dates, guests, live room list, reservation request ---------- */
   function iso(d) { var m = d.getMonth() + 1, day = d.getDate(); return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day; }
   function ua(isoStr) { var p = isoStr.split('-'); return p[2] + '.' + p[1] + '.' + p[0]; }
   function addDays(isoStr, n) { var p = isoStr.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]); d.setDate(d.getDate() + n); return iso(d); }
+  function nightsBetween(a, b) { var pa = a.split('-'), pb = b.split('-'); return Math.round((new Date(+pb[0], +pb[1] - 1, +pb[2]) - new Date(+pa[0], +pa[1] - 1, +pa[2])) / 864e5); }
+  function plural(n, one, few, many) { var m10 = n % 10, m100 = n % 100; return n + ' ' + (m10 === 1 && m100 !== 11 ? one : (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20) ? few : many)); }
+  function parseDate(v) { if (!v) return ''; if (/^\d{4}-\d{2}-\d{2}$/.test(v)) return v; var m = v.match(/^(\d{2})\.(\d{2})\.(\d{4})$/); return m ? m[3] + '-' + m[2] + '-' + m[1] : ''; }
   var today = iso(new Date());
-
-  $$('[data-booking-form]').forEach(function (form) {
-    var from = $('[data-date-from]', form), to = $('[data-date-to]', form);
-    from.min = today; from.value = today;
-    to.min = addDays(today, 1); to.value = addDays(today, 1);
+  var ROOMS = window.BUKA_ROOMS || {};
+  var params = new URLSearchParams(window.location.search);
+  var bookingState = { from: today, to: addDays(today, 1), adults: '2', children: '0' };
+  (function () {
+    var f = parseDate(params.get('from')), t = parseDate(params.get('to'));
+    if (f && f >= today) { bookingState.from = f; bookingState.to = addDays(f, 1); }
+    if (t && t > bookingState.from) bookingState.to = t;
+    if (/^[1-4]$/.test(params.get('adults') || '')) bookingState.adults = params.get('adults');
+    if (/^[0-2]$/.test(params.get('children') || '')) bookingState.children = params.get('children');
+  })();
+  function guestsText(st) {
+    var a = +st.adults, c = +st.children;
+    return plural(a, 'дорослий', 'дорослих', 'дорослих') + (c ? ', ' + plural(c, 'дитина', 'дитини', 'дітей') + ' до 6 р.' : '');
+  }
+  function datesText(st) {
+    var n = nightsBetween(st.from, st.to);
+    return ua(st.from) + ' — ' + ua(st.to) + ' · ' + plural(n, 'ніч', 'ночі', 'ночей');
+  }
+  function setSelect(sel, v) {
+    if (!sel) return;
+    for (var k = 0; k < sel.options.length; k++) if (sel.options[k].value === v && !sel.options[k].disabled) { sel.value = v; return; }
+    sel.value = sel.options[sel.options.length - 1].value;
+  }
+  function wireDates(from, to) {
+    from.min = today; to.min = addDays(from.value || today, 1);
     from.addEventListener('change', function () {
       if (!from.value || from.value < today) from.value = today;
       to.min = addDays(from.value, 1);
       if (!to.value || to.value <= from.value) to.value = addDays(from.value, 1);
     });
-    to.addEventListener('change', function () { if (to.value && to.value <= from.value) to.value = addDays(from.value, 1); });
+    to.addEventListener('change', function () { if (!to.value || to.value <= from.value) to.value = addDays(from.value, 1); });
+  }
+  function readForm(form) {
+    var from = $('[data-date-from]', form), to = $('[data-date-to]', form);
+    return { from: from.value || today, to: to.value || addDays(from.value || today, 1), adults: form.elements.adults.value, children: form.elements.children.value };
+  }
+  function fillForm(form, st) {
+    $('[data-date-from]', form).value = st.from;
+    $('[data-date-to]', form).value = st.to;
+    $('[data-date-to]', form).min = addDays(st.from, 1);
+    setSelect(form.elements.adults, st.adults);
+    setSelect(form.elements.children, st.children);
+  }
+
+  /* live room list on booking.html */
+  var liveForm = $('[data-booking-form][data-live]');
+  function updateRooms(st) {
+    var sum = $('[data-summary]');
+    if (sum) sum.textContent = datesText(st) + ' · ' + guestsText(st);
+    var n = nightsBetween(st.from, st.to), list = $('[data-room-list]'), fit = [], unfit = [];
+    $$('[data-room-card]').forEach(function (card) {
+      var max = +card.getAttribute('data-max-adults'), ok = +st.adults <= max;
+      card.classList.toggle('is-unfit', !ok);
+      var msg = $('[data-unfit-msg]', card);
+      if (msg) {
+        msg.hidden = ok;
+        $('span', msg).textContent = 'Розраховано максимум на ' + plural(max, 'дорослого', 'дорослих', 'дорослих') + '. Для вашої компанії підійдуть апартаменти-студіо або два номери.';
+      }
+      var tot = $('[data-room-total]', card);
+      if (tot) tot.textContent = plural(n, 'ніч', 'ночі', 'ночей') + ' · точну суму підтвердить менеджер';
+      (ok ? fit : unfit).push(card);
+    });
+    if (list) fit.concat(unfit).forEach(function (c) { list.appendChild(c); });
+  }
+
+  $$('[data-booking-form]').forEach(function (form) {
+    var from = $('[data-date-from]', form), to = $('[data-date-to]', form);
+    fillForm(form, bookingState);
+    wireDates(from, to);
+    var nightsEl = $('[data-nights]', form);
+    var refresh = function () {
+      var st = readForm(form);
+      if (nightsEl) nightsEl.textContent = datesText(st) + ' · ' + guestsText(st);
+      if (form === liveForm) updateRooms(st);
+    };
+    form.addEventListener('change', refresh);
+    refresh();
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var q = new URLSearchParams();
-      q.set('from', ua(from.value || today));
-      q.set('to', ua(to.value || addDays(today, 1)));
-      q.set('adults', form.elements.adults.value);
-      q.set('children', form.elements.children.value);
-      track('begin_booking', { from: from.value, to: to.value });
-      window.location.href = form.action + '?' + q.toString();
+      var st = readForm(form);
+      track('begin_booking', { from: st.from, to: st.to });
+      if (form.hasAttribute('data-reserve-room')) { openReserve(form.getAttribute('data-reserve-room'), st); return; }
+      var q = new URLSearchParams(st);
+      if (form === liveForm) {
+        bookingState = st;
+        if (window.history && history.replaceState) history.replaceState(null, '', '?' + q.toString() + '#results');
+        updateRooms(st);
+        var res = document.getElementById('results');
+        if (res) res.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+        return;
+      }
+      window.location.href = (form.getAttribute('action') || 'booking.html') + '?' + q.toString() + '#results';
     });
+  });
+  if (liveForm && params.get('room')) {
+    var picked = document.getElementById('room-' + params.get('room'));
+    if (picked) picked.classList.add('is-picked');
+  }
+
+  /* reservation request dialog */
+  var rdlg = document.getElementById('reserve-dialog');
+  function rvNights() {
+    var form = rdlg && $('[data-reserve-form]', rdlg), out = rdlg && $('[data-rv-nights]', rdlg);
+    if (form && out) { var st = readForm(form); out.textContent = datesText(st) + ' · ' + guestsText(st); }
+  }
+  function openReserve(slug, st) {
+    if (!rdlg || typeof rdlg.showModal !== 'function') return;
+    var r = ROOMS[slug] || { name: 'Апартаменти', img: '', max: 4 };
+    st = st || (liveForm ? readForm(liveForm) : bookingState);
+    var form = $('[data-reserve-form]', rdlg);
+    rdlg.querySelector('[data-form-card]').classList.remove('is-sent');
+    $('[data-rsum-room]', rdlg).textContent = r.name;
+    $('[data-rsum-meta]', rdlg).textContent = r.price ? 'від ' + r.price + ' грн / ніч' : '';
+    var img = $('[data-rsum-img]', rdlg);
+    if (img && r.img) img.src = r.img;
+    $('[data-rsum-room-input]', rdlg).value = r.name;
+    var ad = form.elements.adults, max = r.max || 4;
+    for (var k = 0; k < ad.options.length; k++) ad.options[k].disabled = +ad.options[k].value > max;
+    fillForm(form, { from: st.from, to: st.to, adults: String(Math.min(+st.adults, max)), children: st.children });
+    rvNights();
+    rdlg.showModal();
+    document.body.classList.add('no-scroll');
+    track('open_dialog', { id: 'reserve-dialog', topic: r.name });
+  }
+  if (rdlg) {
+    var rform = $('[data-reserve-form]', rdlg);
+    wireDates($('[data-date-from]', rform), $('[data-date-to]', rform));
+    rform.addEventListener('change', rvNights);
+  }
+  $$('[data-reserve]').forEach(function (b) {
+    b.addEventListener('click', function () { openReserve(b.getAttribute('data-reserve'), liveForm ? readForm(liveForm) : null); });
   });
 
   /* ---------- tabs (rooms, infrastructure) ---------- */
@@ -192,9 +306,9 @@
       if (!dlg || typeof dlg.showModal !== 'function') return;
       var topic = btn.getAttribute('data-topic');
       var ti = $('[data-topic-input]', dlg);
-      if (ti) ti.value = topic || 'Загальний запит';
+      if (ti) ti.value = topic || (EN ? 'General enquiry (EN)' : 'Загальний запит');
       var tl = $('[data-topic-label]', dlg);
-      if (tl && topic) tl.textContent = 'Тема: ' + topic + '. Розкажемо про наявність на ваші дати та актуальні пропозиції.';
+      if (tl && topic) tl.textContent = EN ? 'Topic: ' + topic + '. We will check availability for your dates and share current offers.' : 'Тема: ' + topic + '. Розкажемо про наявність на ваші дати та актуальні пропозиції.';
       resetCard($('[data-form-card]', dlg));
       dlg.showModal();
       document.body.classList.add('no-scroll');
@@ -277,7 +391,7 @@
       $$('input, select, textarea', form).forEach(function (el) {
         if (!el.name || el.name === 'consent') return;
         if ((el.type === 'radio' || el.type === 'checkbox') && !el.checked) return;
-        if (el.value) data[el.name] = el.value;
+        if (el.value) data[el.name] = /^\d{4}-\d{2}-\d{2}$/.test(el.value) ? ua(el.value) : el.value;
       });
       data.page = location.href;
       data.form = form.getAttribute('data-form-name') || document.title;
@@ -290,7 +404,7 @@
             var p = $('.form-success p', card);
             var tel = form.getAttribute('data-fallback-phone') || '+380672009933';
             var telH = tel.replace(/^\+38(\d{3})(\d{3})(\d{2})(\d{2})$/, '+38 $1 $2 $3 $4');
-            if (p) p.innerHTML = 'Ми відкрили ваш поштовий застосунок із готовим листом — надішліть його, і менеджер зв\'яжеться з вами. Швидше — телефоном: <a href="tel:' + tel + '"><strong>' + telH + '</strong></a>';
+            if (p) p.innerHTML = (EN ? 'We have opened your e-mail app with a ready-made message — just send it and our manager will contact you. Faster by phone: ' : 'Ми відкрили ваш поштовий застосунок із готовим листом — надішліть його, і менеджер зв\'яжеться з вами. Швидше — телефоном: ') + '<a href="tel:' + tel + '"><strong>' + telH + '</strong></a>';
           }
           card.classList.add('is-sent');
         }
@@ -307,7 +421,7 @@
       }
     });
   });
-  var LABELS = { name: "Ім'я", phone: 'Телефон', email: 'E-mail', dates: 'Дати', guests: 'Гості', topic: 'Тема', interest: 'Цікавить', comment: 'Коментар', page: 'Сторінка' };
+  var LABELS = { room: 'Апартаменти', from: 'Заїзд', to: 'Виїзд', adults: 'Дорослі', children: 'Діти до 6 р.', name: "Ім'я", phone: 'Телефон', email: 'E-mail', dates: 'Дати', guests: 'Гості', topic: 'Тема', interest: 'Цікавить', comment: 'Коментар', page: 'Сторінка' };
   function mailto(form, data) {
     var to = form.getAttribute('data-recipient') || 'support@bukahotel.com.ua';
     var body = Object.keys(data).filter(function (k) { return k !== 'form'; }).map(function (k) { return (LABELS[k] || k) + ': ' + data[k]; }).join('\n');
@@ -321,7 +435,7 @@
     b.addEventListener('click', function () {
       var f = document.createElement('iframe');
       f.src = m.getAttribute('data-src');
-      f.title = 'Карта: BUKA Apart-Hotel & SPA';
+      f.title = m.getAttribute('data-title') || 'Карта: BUKA Apart-Hotel & SPA';
       f.loading = 'lazy';
       f.referrerPolicy = 'no-referrer-when-downgrade';
       f.allowFullscreen = true;
