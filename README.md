@@ -22,4 +22,4 @@ python3 build.py
 
 ## Дизайн-система
 Токени (кольори бренду, типографіка, відступи, радіуси) — на початку `assets/css/styles.css`.
-Шрифти Playfair Display + Open Sans розміщені локально (`assets/fonts`), зображення — WebP з `srcset`.
+Шрифт Open Sans (лише без засічок) розміщено локально (`assets/fonts`), зображення — WebP з `srcset`.
